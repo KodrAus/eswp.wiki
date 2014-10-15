@@ -9,7 +9,7 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 * Replace the default Search widget on your pages with the new ESWP Search widget. _This step should be deprecated in the future._
 
 ## Out-of-the-box Posts and Comments
-You can now take advantage of autocomplete, match highlighting and better results for searching through your Posts and Comments. The default support for Wordpress's Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
+A vanilla installation of ESWP will let your Wordpress deployment take advantage of autocomplete, match highlighting and better results when searching through Posts and Comments. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 # Adding your own types
 ## For once-off projects
 ## For theme/plugin authors
