@@ -8,7 +8,8 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 * Create another new page called `search-api` or similar and use the new `ESWP API` template for this page instead of the default. This page will handle JSON search requests.
 * Replace the default Search widget on your pages with the new ESWP Search widget. _This step should be deprecated in the future._
 
-You can now take advantage of autocomplete, match highlighting and better results for searching through your Posts and Comments. The out-of-the-box support for Wordpress's Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
+## Out-of-the-box Posts and Comments
+You can now take advantage of autocomplete, match highlighting and better results for searching through your Posts and Comments. The default support for Wordpress's Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 # Adding your own types
 ## For once-off projects
 ## For theme/plugin authors
