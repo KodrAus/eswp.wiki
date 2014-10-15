@@ -1,4 +1,7 @@
 See [Getting Started](https://github.com/KodrAus/eswp/wiki/Getting-Started) for a quick rundown on how to start using ESWP in your projects.
+
+**Supports Elasticsearch 1.3.4**
+
 # Project Goals
 ## Why another Wordpress Elasticsearch plugin?
 ESWP started life as an internal tool because I found Wordpress's default search not well suited to serious projects, and the existing plugins for Elasticsearch tried to hide too much of the underlying data and query design.
