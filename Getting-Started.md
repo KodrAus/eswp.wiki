@@ -1,4 +1,6 @@
 # Installation
+**Supports Elasticsearch 1.3.4**
+
 At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the Wordpress plugins gallery and you need to use the ESWP search widget and shortcode rather than the plugin just overriding the default Wordpress search. This will change in the future. Installation requires 5 (albeit easy) steps instead of the ideal 2.
 ## To install:
 * Clone the repository and upload the `eswp` folder to the `plugins` folder on your Wordpress server.
