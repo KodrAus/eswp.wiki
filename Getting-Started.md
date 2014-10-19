@@ -17,7 +17,7 @@ Custom types can be added in the following way:
 
 1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). Below is a simple example:
 
-`
+`<?php
 namespace ESWP\MyTypes;
 
 class CustomType extends BaseType {
@@ -51,7 +51,7 @@ class CustomType extends BaseType {
 		));
 	}
 }
-`
+?>`
 
 2. Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). This lets ESWP know about your new type and use it to match documents.
 
