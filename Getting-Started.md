@@ -7,7 +7,7 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 * Activate the plugin in Wordpress.
 * Go to Settings -> General in Wordpress and look for the ESWP section. Add the fully qualified url of your Elasticsearch server here. Putting in the url yourself means you know exactly where ESWP is going to try and find your server. Supports https, basic auth and custom paths. Some examples include:
     * `http://localhost:9200`
-    * `https://user:pass@myelasticsearchserver.com:443/pathtomyserver/`
+    * `https://user:pass@myelasticsearchserver.com:443/path/`
 
 * Create a new page called `search` or similar and insert just the `[eswp-search]` shortcode. This page will display your search results so you should also turn off comments or use some different page template. _This step should be deprecated in the future._
 * Create another new page called `search-api` or similar and use the new `ESWP API` template for this page instead of the default. This page will handle JSON search requests.
@@ -28,7 +28,7 @@ namespace ESWP\MyTypes;
 
 class CustomType extends BaseType {
 	public static function order() {
-		//TODO: Set the order for identifying your custom type
+		//TODO: Set the order for identifying your custom type. Smaller values means your custom type is checked first. Good for overriding existing types, like Posts with your own logic
 		return 100;
 	}
 	
@@ -131,7 +131,7 @@ Notice that the objects we add to the array passed into the filter are an array 
 
 This allows ESWP to always know where to fetch the Id value for indexing.
 
-See below for integration details.
+That's it! It looks like a lot more effort than it actually is. See below for typical integration scenarios.
 ## Integration
 ### For once-off projects
 If you aren't producing re-usable components (a more recommended path), you can add custom types to the [MyTypes directory](KodrAus/eswp/tree/master/src/eswp/ESWP/MyTypes) in the ESWP plugin itself and these will be picked up at index time.
@@ -147,6 +147,7 @@ For integrating ESWP in your theme/plugin, or to override default functionality 
 # Overriding the default search
 _TODO_
 # Overriding the default Posts and Comments mapping
+You can override the default types in ESWP by following the same process for adding custom types above
 ## Integration
 ### For once-off projects
 ### For theme/plugin authors
