@@ -12,10 +12,11 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 
 ## Out-of-the-box Posts and Comments
 A vanilla installation of ESWP will let your Wordpress deployment take advantage of autocomplete, match highlighting and better results when searching through Posts and Comments. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
+
 # Adding your own types
 Custom types can be added in the following way:
 
-## Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). 
+### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). 
 Below is a simple example:
 
 ```
@@ -56,7 +57,7 @@ class CustomType extends BaseType {
 ?>
 ```
 
-## Use a Wordpress filter to inject your type in ESWP
+### Use a Wordpress filter to inject your type in ESWP
 Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). 
 This lets ESWP know about your new type and use it to match documents.
 
