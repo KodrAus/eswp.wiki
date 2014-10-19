@@ -14,8 +14,43 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 A vanilla installation of ESWP will let your Wordpress deployment take advantage of autocomplete, match highlighting and better results when searching through Posts and Comments. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 # Adding your own types
 Custom types can be added in the following way:
-1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
-1. 
+
+1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). Here is an example:
+`namespace ESWP\MyTypes;
+
+class CustomType extends BaseType {
+	public static function order() {
+		//TODO: Set the order for identifying your custom type
+		return 100;
+	}
+	
+	public function document_is_this_type($doc) {
+		//TODO: Add your object identification logic here
+		return false;
+	}
+	
+	public function map($client, $index) {
+		//TODO: Add your mapping logic here
+		$type = $index->getType(self::get_type());
+		$type->setMapping(array(
+			"modified" => array (
+				"type" => "date"
+			)
+		));
+	}
+	
+	public function index($client, $index, $id, $doc) {
+		//TODO: Add your index logic here
+		$type = $index->getType(self::get_type());
+		$type->addDocument(new \Elastica\Document($id, 
+			array(
+				"modified" => date("Y-m-d") . "T" . date("H:i:s") . ".00000"
+			)
+		));
+	}
+}`
+
+2. Use the `es_include_types` filter to inject an instance of your custom type into 
 ## For once-off projects
 ## For theme/plugin authors
 # Overriding the default search
