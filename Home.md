@@ -7,6 +7,6 @@ The goal of ESWP is to provide an extensible framework for Wordpress developers 
 ESWP is intentionally light on admin UI. Custom types and extending the default search is best done in code, so you get as much access to the Elasticsearch cluster as you need to do what you want. It's expected that you have a working understanding of PHP and Elasticsearch to get the most out of implementing search your way.
 
 # Features
-* Total control over mapping, indexing and searching for your own custom types
+* Total control over mapping, indexing and searching for your own custom types. See [Types](https://github.com/KodrAus/eswp/wiki/Types) for more details
 * Overridable default implementations for Wordpress Posts and Comments including autocomplete, match highlighting and aggregations
 * Extensible JSON API available to Wordpress for supporting AJAX search features in your projects
