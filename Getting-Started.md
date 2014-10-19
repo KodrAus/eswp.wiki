@@ -5,7 +5,9 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 ## To install:
 * Clone the repository and upload the `eswp` folder to the `plugins` folder on your Wordpress server.
 * Activate the plugin in Wordpress.
-* Set your Elasticsearch server configuration in the options page.
+* Go to Settings -> General in Wordpress and look for the ESWP section. Add the fully qualified url of your Elasticsearch server here. Putting in the url yourself means you know exactly where ESWP is going to try and find your server. Supports https, basic auth and custom paths. Some examples include:
+    * `http://localhost:9200`
+    * `https://user:pass@myelasticsearchserver.com:80/pathtomyserver/`
 * Create a new page called `search` or similar and insert just the `[eswp-search]` shortcode. This page will display your search results so you should also turn off comments or use some different page template. _This step should be deprecated in the future._
 * Create another new page called `search-api` or similar and use the new `ESWP API` template for this page instead of the default. This page will handle JSON search requests.
 * Replace the default Search widget on your pages with the new ESWP Search widget. _This step should be deprecated in the future._
