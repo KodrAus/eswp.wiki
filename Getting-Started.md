@@ -19,7 +19,7 @@ A vanilla installation of ESWP will let your Wordpress deployment take advantage
 # Adding your own types
 Custom types can be added in the following way:
 
-### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
+### 1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
 See the [Types](Types) page for details on what methods you can use and what they're for. Below is a simple example:
 
 ```
@@ -62,7 +62,7 @@ class CustomType extends BaseType {
 ?>
 ```
 
-### Use a Wordpress filter to inject your type in ESWP
+### 2. Use a Wordpress filter to inject your type in ESWP
 Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). 
 This lets ESWP know about your new type and use it to match documents. Below is an example:
 
@@ -88,7 +88,7 @@ Note that we're passing in an _instance_ of our custom type, rather than just a 
 
 **Important:** Don't modify the contents of the array passed in by the `es_include_types` filter other than to add an instance of each of your custom types. Otherwise you'll mess with any other potential plugins mappings and make someone very sad.
 
-### Use Wordpress hooks to index documents when changed
+### 3. Use Wordpress hooks to index documents when changed
 Use hooks provided by the theme/plugin your custom type originates from, such as when a product in an eCommerce plugin is updated, to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
 
 ```
@@ -103,7 +103,7 @@ function index_post($post_ID) {
 
 When the hook is executed, we fetch the object to be updated and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
 
-### Use a Wordpress filter to get all objects when reindexing
+### 4. Use a Wordpress filter to get all objects when reindexing
 Implement the `es_get_all_docs` filter to fetch all Wordpress objects that relate to your custom types (you don't have to worry about Posts or Comments, these are supported by default). This will be called by the `index_all` method on the [Indexer]() when a user executes a `rebuild index` on the options page _(TODO)_. See an example below:
 
 ```
