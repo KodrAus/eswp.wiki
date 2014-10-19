@@ -7,7 +7,8 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 * Activate the plugin in Wordpress.
 * Go to Settings -> General in Wordpress and look for the ESWP section. Add the fully qualified url of your Elasticsearch server here. Putting in the url yourself means you know exactly where ESWP is going to try and find your server. Supports https, basic auth and custom paths. Some examples include:
     * `http://localhost:9200`
-    * `https://user:pass@myelasticsearchserver.com:80/pathtomyserver/`
+    * `https://user:pass@myelasticsearchserver.com:443/pathtomyserver/`
+
 * Create a new page called `search` or similar and insert just the `[eswp-search]` shortcode. This page will display your search results so you should also turn off comments or use some different page template. _This step should be deprecated in the future._
 * Create another new page called `search-api` or similar and use the new `ESWP API` template for this page instead of the default. This page will handle JSON search requests.
 * Replace the default Search widget on your pages with the new ESWP Search widget. _This step should be deprecated in the future._
@@ -100,6 +101,36 @@ function index_post($post_ID) {
 
 When the hook is executed, we fetch the object to be updated and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
 
+### Use a Wordpress filter to get all objects when reindexing
+Implement the `es_get_all_docs` filter to fetch all Wordpress objects that relate to your custom types (you don't have to worry about Posts or Comments, these are supported by default). This will be called by the `index_all` method on the [Indexer]() when a user executes a `rebuild index` on the options page _(TODO)_. See an example below:
+
+```
+<?php
+add_filter("es_get_all_docs", "get_all_posts");
+function get_all_posts($docs) {
+	$all = new WP_Query('showposts=10000');
+
+	foreach ($all->posts as $doc) {
+		array_push($docs, Array(
+			"doc" => $doc, 
+			"id" => $doc->ID)
+		);
+	}
+	
+	return $docs;
+}
+?>
+```
+
+Notice that the objects we add to the array passed into the filter are an array of the following form:
+
+```
+"doc" => {DOCUMENT OBJECT},
+"id" => {DOCUMENT ID}
+```
+
+This allows ESWP to always know where to fetch the Id value for indexing.
+
 See below for integration details.
 ## Integration
 ### For once-off projects
@@ -109,7 +140,12 @@ This way, you don't need to use the `es_include_types` filter to make your type 
 
 To register hooks for indexing your custom type, create a PHP file in the [my-hooks directory](KodrAus/eswp/tree/master/src/eswp/ESWP/my-hooks) and add your hook registration in there. These will be picked up when the ESWP plugin is activated.
 ### For theme/plugin authors
+For integrating ESWP in your theme/plugin, or to override default functionality in a more modular way, use the process described above. In short:
+1. Add your custom types as PHP classes somewhere in your plugin/theme, extending [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php) or implementing all its members.
+2. Use the `es_include_types` filter to add your type to ESWP
+3. Use hooks to call index/delete actions when your theme/plugin modifies its custom data
 # Overriding the default search
+_TODO_
 # Overriding the default Posts and Comments mapping
 ## Integration
 ### For once-off projects
