@@ -14,7 +14,7 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 A vanilla installation of ESWP will let your Wordpress deployment take advantage of autocomplete, match highlighting and better results when searching through Posts and Comments. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 # Adding your own types
 Custom types can be added in the following way:
-1. Add a PHP class that overrides [BaseType](eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
+1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
 1. 
 ## For once-off projects
 ## For theme/plugin authors
