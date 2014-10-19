@@ -19,7 +19,7 @@ A vanilla installation of ESWP will let your Wordpress deployment take advantage
 # Adding your own types
 Custom types can be added in the following way:
 
-### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
+### Add a PHP class that overrides [\ESWP\MyTypes\BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
 Below is a simple example:
 
 ```
@@ -28,8 +28,10 @@ namespace ESWP\MyTypes;
 
 class CustomType extends BaseType {
 	public static function order() {
-		//TODO: Set the order for identifying your custom type. Smaller values means your custom type is checked first. Good for overriding existing types, like Posts with your own logic
-		return 100;
+		//TODO: Set the order for identifying your custom type. 
+		//Smaller values means your custom type is checked first. 
+		//Good for overriding existing types, like Posts with your own logic
+		return 10;
 	}
 	
 	public function document_is_this_type($doc) {
@@ -147,7 +149,6 @@ For integrating ESWP in your theme/plugin, or to override default functionality 
 # Overriding the default search
 _TODO_
 # Overriding the default Posts and Comments mapping
-You can override the default types in ESWP by following the same process for adding custom types above
-## Integration
-### For once-off projects
-### For theme/plugin authors
+You can override the default types in ESWP by following the same process for [adding custom types](#adding-your-own-types) above, but extend [\ESWP\MyTypes\Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [\ESWP\MyTypes\Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
+
+Make sure you override the `order` function and return an order value that is less than what's in the type you're extending.
