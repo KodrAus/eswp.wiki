@@ -59,10 +59,32 @@ class CustomType extends BaseType {
 
 ### Use a Wordpress filter to inject your type in ESWP
 Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). 
-This lets ESWP know about your new type and use it to match documents.
+This lets ESWP know about your new type and use it to match documents. Below is an example:
 
+```
+//Include a reference to your custom type
+include_once("CustomType.php");
+
+//Add the filter
+add_filter('es_include_types', 'add_custom_types');
+function add_custom_types($types) {
+	$custom_types = array(
+		new CustomType()
+	);
+ 
+	// combine the two arrays
+	$types = array_merge($custom_types, $types);
+ 
+	return $types;
+}
+```
+
+Note that we're passing in an _instance_ of our custom type, rather than just a _reference_ to it.
+
+**Important:** Don't modify the contents of the array passed in by the `es_include_types` filter other than to add an instance of each of your custom types. Otherwise you'll mess with any other potential plugins mappings and make someone very sad.
+
+### Use Wordpress hooks to index documents when changed
 Use hooks provided by the theme/plugin your custom type originates from to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
-
 
 ```
 <?php
@@ -74,11 +96,14 @@ function index_post($post_ID) {
 ?>
 ```
 
-When the hook is updated, we fetch the post and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
+When the hook is executed, we fetch the object to be updated and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
 
-## For once-off projects
-## For theme/plugin authors
+See below for integration details.
+## Integration
+### For once-off projects
+### For theme/plugin authors
 # Overriding the default search
 # Overriding the default Posts and Comments mapping
-## For once-off projects
-## For theme/plugin authors
+## Integration
+### For once-off projects
+### For theme/plugin authors
