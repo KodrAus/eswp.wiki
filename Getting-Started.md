@@ -15,8 +15,8 @@ A vanilla installation of ESWP will let your Wordpress deployment take advantage
 # Adding your own types
 Custom types can be added in the following way:
 
-1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). Below is a simple example:
-
+## Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). 
+Below is a simple example:
 
 ```
 <?php
@@ -56,9 +56,11 @@ class CustomType extends BaseType {
 ?>
 ```
 
-2. Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). This lets ESWP know about your new type and use it to match documents.
+## Use a Wordpress filter to inject your type in ESWP
+Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). 
+This lets ESWP know about your new type and use it to match documents.
 
-3. Use hooks provided by the theme/plugin your custom type originates from to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
+Use hooks provided by the theme/plugin your custom type originates from to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
 
 
 ```
