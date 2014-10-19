@@ -20,7 +20,7 @@ A vanilla installation of ESWP will let your Wordpress deployment take advantage
 Custom types can be added in the following way:
 
 ### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
-Below is a simple example:
+See the [Types](Types) page for details on what methods you can use and what they're for. Below is a simple example:
 
 ```
 <?php
