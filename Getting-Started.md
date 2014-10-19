@@ -16,7 +16,7 @@ A vanilla installation of ESWP will let your Wordpress deployment take advantage
 # Adding your own types
 Custom types can be added in the following way:
 
-### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). 
+### Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
 Below is a simple example:
 
 ```
@@ -84,7 +84,7 @@ Note that we're passing in an _instance_ of our custom type, rather than just a 
 **Important:** Don't modify the contents of the array passed in by the `es_include_types` filter other than to add an instance of each of your custom types. Otherwise you'll mess with any other potential plugins mappings and make someone very sad.
 
 ### Use Wordpress hooks to index documents when changed
-Use hooks provided by the theme/plugin your custom type originates from to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
+Use hooks provided by the theme/plugin your custom type originates from, such as when a product in an eCommerce plugin is updated, to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
 
 ```
 <?php
@@ -101,6 +101,11 @@ When the hook is executed, we fetch the object to be updated and call the static
 See below for integration details.
 ## Integration
 ### For once-off projects
+If you aren't producing re-usable components (a more recommended path), you can add custom types to the [MyTypes directory](KodrAus/eswp/tree/master/src/eswp/ESWP/MyTypes) in the ESWP plugin itself and these will be picked up at index time.
+
+This way, you don't need to use the `es_include_types` filter to make your type visible to the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php).
+
+To register hooks for indexing your custom type, create a PHP file in the [my-hooks directory](KodrAus/eswp/tree/master/src/eswp/ESWP/my-hooks) and add your hook registration in there. These will be picked up when the ESWP plugin is activated.
 ### For theme/plugin authors
 # Overriding the default search
 # Overriding the default Posts and Comments mapping
