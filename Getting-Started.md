@@ -61,15 +61,17 @@ class CustomType extends BaseType {
 3. Use hooks provided by the theme/plugin your custom type originates from to call index and delete operations when those objects are changed in Wordpress. Below is an example that will index a post when the `post_updated` hook is called:
 
 
-`
+```
+<?php
 add_action("post_updated", "index_post");
 function index_post($post_ID) {
 	$post = get_post($post_ID);
 	\ESWP\Indexer::index_doc($post_ID, $post);
 }
-`
+?>
+```
 
-When the hook is updated, we fetch the post and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable will be used to index the post, using the passed in $post_ID.
+When the hook is updated, we fetch the post and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
 
 ## For once-off projects
 ## For theme/plugin authors
