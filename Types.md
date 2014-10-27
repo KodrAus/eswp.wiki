@@ -21,15 +21,10 @@ Used to order the list of all types known to ESWP when determining the class to 
 Smaller values means a type is checked sooner. This is good if you have classes that override others and need them to be matched first. It's also good if you have a particular type that is the match for the majority of your indexed objects and you want to save time by having it checked first. Below is an example:
 
 ```
-public static function order() {
+public function get_order() {
 	return 10;
 }
 ```
-
-**Important:** Notice this method is _static_.
-
-## get_index()
-Defaults to `wordpress`.
 
 ## map()
 Used to map the type in Elasticsearch. Normally Elasticsearch will be able to figure this out for you on the fly, but if you have non-standard analyzers or nested types then you'll need to add that mapping before indexing. This can be handled in the `map` method on your type.
@@ -44,4 +39,18 @@ Use your own search query for your type, rather than the standard implementation
 Used to render the HTML thumbnail on the search results page.
 
 ## get_type()
-Defaults to the class name converted to lowercase. Override if you want something different, such as if you're overriding the default [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) types and need to call your type `posts` or `comments`, but can't use this as the class name.
+Defaults to the class name converted to lowercase, unless the base type is another ESWP type, in which case it uses that class name instead. Take the following examples:
+
+```
+//Returns 'posts'
+class Posts extends BaseType
+
+//Returns 'my_posts'
+class My_Posts extends BaseType
+
+//Returns 'posts'
+class My_Posts extends Posts
+
+//Returns whatever you set get_type() to return
+class My_Posts
+```
