@@ -44,13 +44,16 @@ Defaults to the class name converted to lowercase, unless the base type is anoth
 ```
 //Returns 'posts'
 class Posts extends BaseType
-
+```
+```
 //Returns 'my_posts'
 class My_Posts extends BaseType
-
+```
+```
 //Returns 'posts'
 class My_Posts extends Posts
-
+```
+```
 //Returns whatever you set get_type() to return
 class My_Posts
 ```
