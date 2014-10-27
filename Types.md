@@ -15,7 +15,7 @@ public function document_is_this_type($doc) {
 
 **Important:** Notice we check whether the `$doc` value matches a `string` as well as checking whether it is the type of `WP_POST`. This allows ESWP to match search results from Elasticsearch back to their corresponding ESWP type using the `_type` value on the document.
 
-## order()
+## get_order()
 Used to order the list of all types known to ESWP when determining the class to use to index a Wordpress object.
 
 Smaller values means a type is checked sooner. This is good if you have classes that override others and need them to be matched first. It's also good if you have a particular type that is the match for the majority of your indexed objects and you want to save time by having it checked first. Below is an example:
