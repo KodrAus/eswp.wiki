@@ -27,11 +27,15 @@ See the [Types](Types) page for details on what methods you can use and what the
 namespace ESWP\MyTypes;
 
 class CustomType extends BaseType {
-	public static function order() {
-		//TODO: Set the order for identifying your custom type. 
+	public function order() {
+		//Optional
 		//Smaller values means your custom type is checked first. 
 		//Good for overriding existing types, like Posts with your own logic
-		return 10;
+		//By default, if you override an existing type order will return 10
+		//and if you override BaseType it will return 50
+
+		//TODO: Set the order for identifying your custom type. 
+		return 1;
 	}
 	
 	public function document_is_this_type($doc) {
@@ -39,7 +43,11 @@ class CustomType extends BaseType {
 		return false;
 	}
 	
-	public function map($client, $index) {
+	public function map($client, $index, $type) {
+		//Optional
+		//By default, your type will be mapped dynamically by Elasticsearch
+		//at index time
+
 		//TODO: Add your mapping logic here
 		$type = $index->getType(self::get_type());
 		$type->setMapping(array(
@@ -49,7 +57,7 @@ class CustomType extends BaseType {
 		));
 	}
 	
-	public function index($client, $index, $id, $doc) {
+	public function index($client, $index, $type, $id, $doc) {
 		//TODO: Add your index logic here
 		$type = $index->getType(self::get_type());
 		$type->addDocument(new \Elastica\Document($id, 
@@ -67,7 +75,7 @@ Use the `es_include_types` filter to inject an instance of your custom type into
 This lets ESWP know about your new type and use it to match documents. Below is an example:
 
 ```
-//Include a reference to your custom type
+//Include a reference to your custom type. Here we use the CustomType defined above
 include_once("CustomType.php");
 
 //Add the filter
@@ -84,7 +92,7 @@ function add_custom_types($types) {
 }
 ```
 
-Note that we're passing in an _instance_ of our custom type, rather than just a _reference_ to it.
+Note that we're passing in an _instance_ of our custom type, rather than just a _file reference_ to it.
 
 **Important:** Don't modify the contents of the array passed in by the `es_include_types` filter other than to add an instance of each of your custom types. Otherwise you'll mess with any other potential plugins mappings and make someone very sad.
 
@@ -150,5 +158,3 @@ For integrating ESWP in your theme/plugin, or to override default functionality 
 _TODO_
 # Overriding the default Posts and Comments mapping
 You can override the default types in ESWP by following the same process for [adding custom types](#adding-your-own-types) above, but extend [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
-
-Make sure you override the `order` function and return an order value that is less than what's in the type you're extending.
