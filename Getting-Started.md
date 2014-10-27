@@ -16,6 +16,8 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 ## Out-of-the-box Posts and Comments
 A vanilla installation of ESWP will let your Wordpress deployment take advantage of match highlighting and better results when searching through Posts and Comments. Via the API you can also support AJAX search for autocomplete or refinements without a full page update. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 
+See [here]("Overriding-Default-Functionality") for a simple rundown of modifying default behaviour.
+
 # Adding your own types
 Custom types can be added in the following way:
 
