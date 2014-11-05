@@ -3,17 +3,21 @@ In ESWP, a type is a PHP class that forms an Elasticsearch type from some PHP ob
 
 # Methods on an ESWP type
 ## document_is_this_type()
-Return a boolean value determining whether or not this ESWP type should index an object or not. Below is an example:
+There are two variations of this method:
+
+* `wp_document_is_this_type`
+* `es_document_is_this_type`
+
+The former checks against objects that are going to be indexed, for example Wordpress posts. The latter checks string values taken from the `_type` field in ElasticSearch. Both return a boolean:
 
 ```
-public function document_is_this_type($doc) {
-	return
-		$doc === "posts" ||
-		get_class($doc) === "WP_Post";
+public function wp_document_is_this_type($doc) {
+	return get_class($doc) === "WP_Post";
+}
+public function es_document_is_this_type($doc) {
+	return $doc === "posts";
 }
 ```
-
-**Important:** Notice we check whether the `$doc` value matches a `string` as well as checking whether it is the type of `WP_POST`. This allows ESWP to match search results from Elasticsearch back to their corresponding ESWP type using the `_type` value on the document.
 
 ## map()
 Used to map the type in Elasticsearch. Normally Elasticsearch will be able to figure this out for you on the fly, but if you have non-standard analyzers or nested types then you'll need to add that mapping before indexing. This can be handled in the `map` method on your type.
