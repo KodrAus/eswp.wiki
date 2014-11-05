@@ -40,24 +40,6 @@ class My_Posts extends Posts {
 # Changing Posts Thumbnail
 See [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) for an example of a simple thumbnail. 
 
-Below is a simple example:
-
-```
-namespace ESWP\MyTypes;
-
-class My_Posts extends Posts {
-	public function get_thumbnail($doc) {
-		?>
-		<div class="search-result">
-			<h1><a href="<?php echo get_permalink($doc["id"]) ?>"><?php echo $doc["title"] ?></a></h1>
-			<p><em>by <?php echo $doc["author"] ?><?php $this->thumbnail_get_categories($doc) ?></em></p>
-			<?php if (isset($doc["excerpt"])) { echo $doc["excerpt"]; } ?>
-		</div>
-		<?php
-	}
-}
-```
-
 If you use the ESWP\MyTypes namespace, you only need to override the default [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) class and extend `get_thumbnail`. Define a custom type as follows:
 
 ```
@@ -73,6 +55,12 @@ class My_Posts extends Posts {
 ```
 That's it!
 
-# Changing Posts Mapping
-
 # Adding Index Analyzers and Tokenizers
+You can add your own index [Analyzers](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis.html#analysis), [Tokenizers](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-tokenizers.html#analysis-tokenizers) and [Filters](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-tokenfilters.html#analysis-tokenfilters) using the following Wordpress Filters:
+
+* Analyzers: `es_get_index_analysers`
+
+* Tokenizers: `es_get_index_tokenisers`
+
+* Filters: `es_get_index_filters`
+
