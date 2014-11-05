@@ -160,8 +160,4 @@ For integrating ESWP in your theme/plugin, or to override default functionality 
 3. Use hooks to call index/delete actions when your theme/plugin modifies its custom data
 
 #Overriding
-## Overriding the default search
-_TODO_
-
-## Overriding the default Posts and Comments mapping
-You can override the default types in ESWP by following the same process for [adding custom types](#adding-your-own-types) above, but extend [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
+See [Overriding Default Functionality](Overriding-Default-Functionality) for details.
