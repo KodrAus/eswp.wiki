@@ -41,11 +41,19 @@ class CustomType extends BaseType {
 		return 1;
 	}
 	
-	public function document_is_this_type($doc) {
-		//TODO: Add your object identification logic here
+	public function wp_document_is_this_type($doc) {
+		//TODO: Add your identification for Wordpress objects here
+		//$doc is an object
+		//This may involve checking the type of $doc, or that it has a certain property
 		return false;
 	}
-	
+	public function es_document_is_this_type($doc) {
+		//TODO: Add your identification for ElasticSearch objects here
+		//$doc is a string (the type in ElasticSearch)
+		//This will involve checking that the value of $doc is equal to some value
+		return false;
+	}
+
 	public function map($type) {
 		//Optional
 		//By default, your type will be mapped dynamically by Elasticsearch
