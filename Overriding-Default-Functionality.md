@@ -49,3 +49,5 @@ class My_Posts extends Posts {
 }
 ```
 **Important:** Elasticsearch doesn't let you change the type of a field after it's been mapped, so if you want to make significant changes to existing documents you'll have to delete the type in Elasticsearch and reindex.
+
+# Adding Index Analyzers and Tokenizers
