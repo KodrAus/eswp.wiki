@@ -29,7 +29,7 @@ See the [Types](Types) page for details on what methods you can use and what the
 namespace ESWP\MyTypes;
 
 class CustomType extends BaseType {
-	public function order() {
+	public function get_order() {
 		//Optional
 		//Smaller values means your custom type is checked first. 
 		//Good for overriding existing types, like Posts with your own logic
@@ -45,13 +45,12 @@ class CustomType extends BaseType {
 		return false;
 	}
 	
-	public function map($client, $index, $type) {
+	public function map($type) {
 		//Optional
 		//By default, your type will be mapped dynamically by Elasticsearch
 		//at index time
 
 		//TODO: Add your mapping logic here
-		$type = $index->getType(self::get_type());
 		$type->setMapping(array(
 			"modified" => array (
 				"type" => "date"
@@ -59,7 +58,7 @@ class CustomType extends BaseType {
 		));
 	}
 	
-	public function index($client, $index, $type, $id, $doc) {
+	public function index($type, $id, $doc) {
 		//TODO: Add your index logic here
 		$type = $index->getType(self::get_type());
 		$type->addDocument(new \Elastica\Document($id, 
@@ -73,7 +72,7 @@ class CustomType extends BaseType {
 ```
 
 ### 2. Use a Wordpress filter to inject your type in ESWP
-Use the `es_include_types` filter to inject an instance of your custom type into the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). 
+Use the `es_include_types` filter to inject an instance of your custom type into the [Client](/KodrAus/eswp/blob/master/src/eswp/ESWP/Client.php). 
 This lets ESWP know about your new type and use it to match documents. Below is an example:
 
 ```
@@ -106,15 +105,15 @@ Use hooks provided by the theme/plugin your custom type originates from, such as
 add_action("post_updated", "index_post");
 function index_post($post_ID) {
 	$post = get_post($post_ID);
-	\ESWP\Indexer::index_doc($post_ID, $post);
+	\ESWP\Client::index_doc($post_ID, $post);
 }
 ?>
 ```
 
-When the hook is executed, we fetch the object to be updated and call the static `index_doc` method on the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
+When the hook is executed, we fetch the object to be updated and call the static `index_doc` method on the [Client](/KodrAus/eswp/blob/master/src/eswp/ESWP/Client.php). An ESWP type that matches the `$post` variable (see [Types](Types) for details) will be used to index the post, using the passed in $post_ID.
 
 ### 4. Use a Wordpress filter to get all objects when reindexing
-Implement the `es_get_all_docs` filter to fetch all Wordpress objects that relate to your custom types (you don't have to worry about Posts or Comments, these are supported by default). This will be called by the `index_all` method on the [Indexer]() when a user executes a `rebuild index` on the options page _(TODO)_. See an example below:
+Implement the `es_get_all_docs` filter to fetch all Wordpress objects that relate to your custom types (you don't have to worry about Posts or Comments, these are supported by default). This will be called by the `index_all` method on the [Client]() when a user executes a `rebuild index` on the options page _(TODO)_. See an example below:
 
 ```
 <?php
@@ -148,7 +147,7 @@ That's it! It looks like a lot more effort than it actually is. See below for ty
 ### For once-off projects
 If you aren't producing re-usable components (a more recommended path), you can add custom types to the [MyTypes directory](KodrAus/eswp/tree/master/src/eswp/ESWP/MyTypes) in the ESWP plugin itself and these will be picked up at index time.
 
-This way, you don't need to use the `es_include_types` filter to make your type visible to the [Indexer](/KodrAus/eswp/blob/master/src/eswp/ESWP/Indexer.php).
+This way, you don't need to use the `es_include_types` filter to make your type visible to the [Client](/KodrAus/eswp/blob/master/src/eswp/ESWP/Client.php).
 
 To register hooks for indexing your custom type, create a PHP file in the [my-hooks directory](KodrAus/eswp/tree/master/src/eswp/ESWP/my-hooks) and add your hook registration in there. These will be picked up when the ESWP plugin is activated.
 ### For theme/plugin authors
