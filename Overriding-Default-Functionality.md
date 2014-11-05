@@ -111,6 +111,6 @@ function get_filters($filters) {
         )
 	);
 	
-	return array_merge($filters, $My_filters);
+	return array_merge($filters, $my_filters);
 }
 ```
