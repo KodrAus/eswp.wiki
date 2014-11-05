@@ -59,8 +59,58 @@ That's it!
 You can add your own index [Analyzers](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis.html#analysis), [Tokenizers](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-tokenizers.html#analysis-tokenizers) and [Filters](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-tokenfilters.html#analysis-tokenfilters) using the following Wordpress Filters:
 
 * Analyzers: `es_get_index_analysers`
-
 * Tokenizers: `es_get_index_tokenisers`
-
 * Filters: `es_get_index_filters`
 
+Add your analyzers, tokenizers and filters in the following format:
+
+###Analyzers
+```
+add_filter("es_get_index_analysers", "get_analysers);
+function get_analysers($analysers) {
+	$my_analysers = array(
+		"index_analyzer" => array(
+            "type" => "custom",
+            "tokenizer" => "my_standard",
+            "filter" => array("lowercase", "my_snowball")
+        ),
+        "search_analyzer" => array(
+            "type" => "custom",
+            "tokenizer" => "my_standard",
+            "filter" => array("standard", "lowercase", "my_snowball")
+        )
+	);
+	
+	return array_merge($analysers, $my_analysers);
+}
+```
+
+###Tokenizers
+```
+add_filter("es_get_index_tokenisers", "get_tokenisers);
+function get_tokenisers($tokenisers) {
+	$my_tokenisers = array(
+		"my_standard" => array(
+            "type" => "standard",
+            "max_token_length" => "1000"
+        )
+	);
+	
+	return array_merge($tokenisers, $my_tokenisers);
+}
+```
+
+###Filters
+```
+add_filter("es_get_index_filters", "get_filters);
+function get_filters($filters) {
+	$my_filters = array(
+		"my_snowball" => array(
+            "type" => "snowball",
+            "language" => "German"
+        )
+	);
+	
+	return array_merge($filters, $My_filters);
+}
+```
