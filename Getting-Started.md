@@ -1,4 +1,4 @@
-# Installation
+# Installing
 **Supports Elasticsearch 1.3.4**
 
 At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the Wordpress plugins gallery and you need to use the ESWP search widget and shortcode rather than the plugin just overriding the default Wordpress search. This will change in the future. Installation requires 6 (albeit easy) steps instead of the ideal 2.
@@ -16,9 +16,10 @@ At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the
 ## Out-of-the-box Posts and Comments
 A vanilla installation of ESWP will let your Wordpress deployment take advantage of match highlighting and better results when searching through Posts and Comments. Via the API you can also support AJAX search for autocomplete or refinements without a full page update. The default support for Posts and Comments is probably all you'll need unless you have other custom types, like WooCommerce products, you want indexed and searched too.
 
+#Extending
 See [here](Overriding-Default-Functionality) for a simple rundown of modifying default behaviour.
 
-# Adding your own types
+## Adding your own types
 Custom types can be added in the following way:
 
 ### 1. Add a PHP class that overrides [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php)
@@ -143,6 +144,7 @@ Notice that the objects we add to the array passed into the filter are an array 
 This allows ESWP to always know where to fetch the Id value for indexing.
 
 That's it! It looks like a lot more effort than it actually is. See below for typical integration scenarios.
+
 ## Integration
 ### For once-off projects
 If you aren't producing re-usable components (a more recommended path), you can add custom types to the [MyTypes directory](KodrAus/eswp/tree/master/src/eswp/ESWP/MyTypes) in the ESWP plugin itself and these will be picked up at index time.
@@ -150,12 +152,16 @@ If you aren't producing re-usable components (a more recommended path), you can 
 This way, you don't need to use the `es_include_types` filter to make your type visible to the [Client](/KodrAus/eswp/blob/master/src/eswp/ESWP/Client.php).
 
 To register hooks for indexing your custom type, create a PHP file in the [my-hooks directory](KodrAus/eswp/tree/master/src/eswp/ESWP/my-hooks) and add your hook registration in there. These will be picked up when the ESWP plugin is activated.
+
 ### For theme/plugin authors
 For integrating ESWP in your theme/plugin, or to override default functionality in a more modular way, use the process described above. In short:
 1. Add your custom types as PHP classes somewhere in your plugin/theme, extending [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php) or implementing all its members.
 2. Use the `es_include_types` filter to add your type to ESWP
 3. Use hooks to call index/delete actions when your theme/plugin modifies its custom data
-# Overriding the default search
+
+#Overriding
+## Overriding the default search
 _TODO_
-# Overriding the default Posts and Comments mapping
+
+## Overriding the default Posts and Comments mapping
 You can override the default types in ESWP by following the same process for [adding custom types](#adding-your-own-types) above, but extend [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
