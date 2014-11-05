@@ -1,5 +1,7 @@
 The following are a series of simple use cases that can be easily implemented with your own simple ESWP types.
+
 [How to define a custom ESWP type](Getting-Started#1-add-a-php-class-that-overrides-basetype)
+
 [What methods are available on an ESWP type?](Types)
 
 # Changing Post Thumbnail
@@ -33,13 +35,13 @@ If you use the ESWP\MyTypes namespace, you only need to override the default [Po
 namespace ESWP\MyTypes;
 
 class My_Posts extends Posts {
-    public function map($client, $index, $type) {
+    public function map($type) {
         $type->setMapping(array(
                 "modified" => array (
                     "type" => "date"
                 ),
                 "content" => array (
-                    "type" =? "string"
+                    "type" => "string"
                 ),
                 //TODO: Add your mapping logic here
         ));
