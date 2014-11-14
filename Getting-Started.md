@@ -76,6 +76,18 @@ class CustomType extends BaseType {
 			)
 		));
 	}
+
+	public function get_search_thumbnail($doc) {
+		return '
+		TODO: Add your thumbnail HTML here
+		';
+	}
+
+	public function get_autocomplete_thumbnail($doc) {
+		return '
+		TODO: Add your thumbnail HTML here
+		';
+	}
 }
 ?>
 ```
