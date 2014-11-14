@@ -1,13 +1,13 @@
 # Installing
-**Supports Elasticsearch 1.3.4**
+**Supports ElasticSearch 1.4.0**
 
 At this stage, installation is decidedly 'un-Wordpress'. The plugin isn't in the Wordpress plugins gallery and you need to use the ESWP search widget and shortcode rather than the plugin just overriding the default Wordpress search. This will change in the future. Installation requires 6 (albeit easy) steps instead of the ideal 2.
 ## To install:
 * Clone the repository and upload the `eswp` folder to the `plugins` folder on your Wordpress server.
 * Activate the plugin in Wordpress.
-* Go to Settings -> General in Wordpress and look for the ESWP section. Add the fully qualified url of your Elasticsearch server here. Putting in the url yourself means you know exactly where ESWP is going to try and find your server. Supports https, basic auth and custom paths. Some examples include:
+* Go to Settings -> General in Wordpress and look for the ESWP section. Add the fully qualified url of your ElasticSearch server here. Putting in the url yourself means you know exactly where ESWP is going to try and find your server. Supports https, basic auth and custom paths. Some examples include:
     * `http://localhost:9200`
-    * `https://user:pass@myelasticsearchserver.com:443/path/`
+    * `https://user:pass@myelasticSearchserver.com:443/path/`
 
 * Create a new page called `search` or similar and insert just the `[eswp-search]` shortcode. This page will display your search results so you should also turn off comments or use some different page template. _This step should be deprecated in the future._
 * Create another new page called `search-api` or similar and use the new `ESWP API` template for this page instead of the default. This page will handle JSON search requests.
@@ -56,7 +56,7 @@ class CustomType extends BaseType {
 
 	public function map($type) {
 		//Optional
-		//By default, your type will be mapped dynamically by Elasticsearch
+		//By default, your type will be mapped dynamically by ElasticSearch
 		//at index time
 
 		//TODO: Add your mapping logic here
