@@ -2,7 +2,7 @@
 In ESWP, a type is a PHP class that forms an Elasticsearch type from some PHP object. For a good example of what these types can look like, see [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php).
 
 # Methods on an ESWP type
-## document_is_this_type()
+## *_document_is_this_type()
 There are two variations of this method:
 
 * `wp_document_is_this_type`
@@ -28,7 +28,7 @@ Used to index a document in Elasicsearch. This is where you build an array repre
 ## query()
 Use your own search query for your type, rather than the standard implementation provided on [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). You have full control over the Elasticsearch Query DSL.
 
-## get_thumbnail()
+## get_*_thumbnail()
 As with the `document_is_this_type` set of methods, there are a couple of variations of `get_thumbnail` for defining the markup for different circumstances:
 
 * `get_search_thumbnail` for a full thumbnail on the results page
