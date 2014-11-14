@@ -29,7 +29,12 @@ Used to index a document in Elasicsearch. This is where you build an array repre
 Use your own search query for your type, rather than the standard implementation provided on [BaseType](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/BaseType.php). You have full control over the Elasticsearch Query DSL.
 
 ## get_thumbnail()
-Used to render the HTML thumbnail on the search results page.
+As with the `document_is_this_type` set of methods, there are a couple of variations of `get_thumbnail` for defining the markup for different circumstances:
+
+* `get_search_thumbnail` for a full thumbnail on the results page
+* `get_autocomplete_thumbnail` for a partial thumbnail in an autocomplete box
+
+The names `search` and `autocomplete` in the method name align with the possible values of `query_type` in the [Client](/KodrAus/eswp/blob/master/src/eswp/ESWP/Client.php) `search_docs` method.
 
 ## get_order()
 **Optional:** Used to order the list of all types known to ESWP when determining the class to use to index a Wordpress object.
