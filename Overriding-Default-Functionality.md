@@ -8,7 +8,7 @@ The following are a series of simple use cases that can be easily implemented wi
 _TODO_
 
 # Overriding Posts and Comments mapping
-You can override the default types in ESWP by following the same process for [adding custom types](#adding-your-own-types) above, but extend [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
+You can override the default types in ESWP by following the same process for [adding custom types](Getting-Started#adding-your-own-types), but extend [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) or [Comments](KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Comments.php) instead of the base type.
 
 See the [Elasticsearch Docs](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/mapping.html) for a definition of what mapping is.
 
@@ -35,21 +35,20 @@ class My_Posts extends Posts {
     }
 }
 ```
-**Important:** Elasticsearch doesn't let you change the type of a field after it's been mapped, so if you want to make significant changes to existing documents you'll have to delete the type in Elasticsearch and reindex.
 
 # Changing Posts Thumbnail
 See [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) for an example of a simple thumbnail. 
 
-If you use the ESWP\MyTypes namespace, you only need to override the default [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) class and extend `get_thumbnail`. Define a custom type as follows:
+If you use the ESWP\MyTypes namespace, you only need to override the default [Posts](/KodrAus/eswp/blob/master/src/eswp/ESWP/MyTypes/Posts.php) class and extend `get_search_thumbnail`. Define a custom type as follows:
 
 ```
 namespace ESWP\MyTypes;
 
 class My_Posts extends Posts {
-    public function get_thumbnail($doc) {
-        ?>
+    public function get_search_thumbnail($doc) {
+        return '
         <!-- TODO: Add your HTML rendering here --!>
-        <?php
+        ';
     }
 }
 ```
