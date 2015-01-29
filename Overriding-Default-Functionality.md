@@ -65,7 +65,7 @@ Add your analyzers, tokenizers and filters in the following format:
 
 ###Analyzers
 ```
-add_filter("es_get_index_analysers", "get_analysers);
+add_filter("es_get_index_analysers", "get_analysers");
 function get_analysers($analysers) {
 	$my_analysers = array(
 		"index_analyzer" => array(
@@ -86,7 +86,7 @@ function get_analysers($analysers) {
 
 ###Tokenizers
 ```
-add_filter("es_get_index_tokenisers", "get_tokenisers);
+add_filter("es_get_index_tokenisers", "get_tokenisers");
 function get_tokenisers($tokenisers) {
 	$my_tokenisers = array(
 		"my_standard" => array(
@@ -101,7 +101,7 @@ function get_tokenisers($tokenisers) {
 
 ###Filters
 ```
-add_filter("es_get_index_filters", "get_filters);
+add_filter("es_get_index_filters", "get_filters");
 function get_filters($filters) {
 	$my_filters = array(
 		"my_snowball" => array(
